@@ -1,0 +1,2425 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>شکیلا ♡ دنیای من</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #c41e3a;
+        --primary-light: #e63956;
+        --primary-soft: #ffe4e9;
+        --bg: #fff5f7;
+        --card: #ffffff;
+        --text: #2d1a1f;
+        --text-soft: #8a6b72;
+        --border: #f5d5dc;
+        --shadow: 0 4px 20px rgba(196, 30, 58, 0.08);
+        --shadow-hover: 0 8px 30px rgba(196, 30, 58, 0.18);
+        --topbar-height: 56px;
+      }
+      [data-theme="pink"] {
+        --primary: #e91e63;
+        --primary-light: #f06292;
+        --primary-soft: #fce4ec;
+        --bg: #fff0f5;
+        --border: #f8bbd0;
+      }
+      [data-theme="purple"] {
+        --primary: #6a1b9a;
+        --primary-light: #9c27b0;
+        --primary-soft: #f3e5f5;
+        --bg: #faf5fc;
+        --border: #e1bee7;
+      }
+      [data-theme="gold"] {
+        --primary: #b8860b;
+        --primary-light: #d4a017;
+        --primary-soft: #fff8e1;
+        --bg: #fffdf5;
+        --border: #ffe082;
+      }
+      [data-theme="night"] {
+        --primary: #ff4d6d;
+        --primary-light: #ff758f;
+        --primary-soft: #2a1a24;
+        --bg: #1a0f14;
+        --card: #2a1a24;
+        --text: #ffe4e9;
+        --text-soft: #c9a8b0;
+        --border: #3d2530;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Vazirmatn", Tahoma, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        overflow-x: hidden;
+        transition:
+          background 0.5s ease,
+          color 0.5s ease;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .petals,
+      .floating-hearts {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 1;
+        overflow: hidden;
+      }
+      .petal {
+        position: absolute;
+        top: -30px;
+        color: var(--primary);
+        opacity: 0.6;
+        animation: fall linear infinite;
+      }
+      @keyframes fall {
+        0% {
+          transform: translateY(-30px) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.7;
+        }
+        100% {
+          transform: translateY(100vh) rotate(720deg);
+          opacity: 0;
+        }
+      }
+      .float-heart {
+        position: absolute;
+        bottom: -30px;
+        color: var(--primary);
+        opacity: 0;
+        animation: floatUp linear infinite;
+      }
+      @keyframes floatUp {
+        0% {
+          transform: translateY(0) scale(0.5);
+          opacity: 0;
+        }
+        20% {
+          opacity: 0.4;
+        }
+        100% {
+          transform: translateY(-100vh) scale(1.2);
+          opacity: 0;
+        }
+      }
+
+      .login-screen {
+        position: fixed;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--primary-light) 100%
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 100;
+        transition: opacity 0.6s ease;
+        padding: 20px;
+      }
+      .login-screen.hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .login-box {
+        background: var(--card);
+        padding: 32px 24px;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        text-align: center;
+        width: 100%;
+        max-width: 360px;
+        animation: slideUp 0.8s ease;
+      }
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .heart-icon {
+        font-size: 42px;
+        color: var(--primary);
+        animation: heartbeat 1.5s ease-in-out infinite;
+        margin-bottom: 12px;
+      }
+      @keyframes heartbeat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        25% {
+          transform: scale(1.15);
+        }
+        50% {
+          transform: scale(1);
+        }
+        75% {
+          transform: scale(1.1);
+        }
+      }
+      .login-box h1 {
+        font-size: 24px;
+        color: var(--primary);
+        margin-bottom: 8px;
+      }
+      .login-box > p {
+        font-size: 13px;
+        color: var(--text-soft);
+        margin-bottom: 24px;
+        font-style: italic;
+      }
+      .login-box input {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1.5px solid var(--border);
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 14px;
+        margin-bottom: 12px;
+        outline: none;
+        transition: border 0.3s;
+        background: var(--bg);
+        color: var(--text);
+      }
+      .login-box input:focus {
+        border-color: var(--primary);
+      }
+      .login-box button {
+        width: 100%;
+        padding: 12px;
+        background: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+      .login-box button:hover {
+        background: var(--primary-light);
+        transform: translateY(-2px);
+      }
+      .login-error {
+        color: var(--primary);
+        font-size: 12px;
+        margin-top: 10px;
+        min-height: 16px;
+      }
+      .login-hint {
+        font-size: 11px;
+        color: var(--text-soft);
+        margin-top: 12px;
+        line-height: 1.8;
+      }
+
+      .topbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: var(--topbar-height);
+        background: var(--card);
+        border-bottom: 1px solid var(--border);
+        padding: 0 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: var(--shadow);
+        z-index: 50;
+      }
+      .topbar-brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--primary);
+      }
+      .topbar-brand i {
+        animation: heartbeat 1.5s ease-in-out infinite;
+      }
+      .topbar-user {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .topbar-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--primary-soft);
+        color: var(--primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        border: 2px solid var(--primary);
+      }
+      .topbar-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .topbar-info {
+        display: flex;
+        flex-direction: column;
+      }
+      .topbar-name {
+        font-size: 13px;
+        color: var(--text);
+        font-weight: 600;
+        line-height: 1.2;
+      }
+      .topbar-role {
+        font-size: 10px;
+        color: var(--text-soft);
+        line-height: 1.2;
+      }
+      .logout-btn {
+        background: transparent;
+        border: 1.5px solid var(--primary);
+        color: var(--primary);
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 12px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        transition: all 0.3s;
+      }
+      .logout-btn:hover {
+        background: var(--primary);
+        color: white;
+      }
+
+      .app {
+        display: flex;
+        min-height: 100vh;
+        position: relative;
+        z-index: 2;
+      }
+      .app-content {
+        display: flex;
+        flex: 1;
+        margin-top: var(--topbar-height);
+      }
+
+      .sidebar {
+        width: 220px;
+        background: var(--card);
+        border-left: 1px solid var(--border);
+        padding: 16px 12px;
+        position: sticky;
+        top: var(--topbar-height);
+        height: calc(100vh - var(--topbar-height));
+        overflow-y: auto;
+        box-shadow: var(--shadow);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        cursor: pointer;
+        color: var(--text-soft);
+        font-size: 13px;
+        transition: all 0.3s;
+        border: none;
+        background: transparent;
+        width: 100%;
+        text-align: right;
+        font-family: inherit;
+      }
+      .nav-item i {
+        font-size: 14px;
+        width: 16px;
+        text-align: center;
+      }
+      .nav-item:hover {
+        background: var(--primary-soft);
+        color: var(--primary);
+      }
+      .nav-item.active {
+        background: var(--primary);
+        color: white;
+        box-shadow: 0 4px 12px rgba(196, 30, 58, 0.3);
+      }
+
+      .main {
+        flex: 1;
+        padding: 20px 24px;
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+      .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .page-title {
+        font-size: 22px;
+        color: var(--primary);
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .page-subtitle {
+        font-size: 12px;
+        color: var(--text-soft);
+        font-style: italic;
+        margin-top: 3px;
+      }
+
+      .btn {
+        padding: 9px 16px;
+        background: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 12px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.3s;
+        font-weight: 500;
+      }
+      .btn:hover {
+        background: var(--primary-light);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-hover);
+      }
+      .btn-ghost {
+        background: transparent;
+        color: var(--primary);
+        border: 1.5px solid var(--primary);
+      }
+      .btn-ghost:hover {
+        background: var(--primary);
+        color: white;
+      }
+      .btn-sm {
+        padding: 7px 12px;
+        font-size: 11px;
+      }
+      .btn-danger {
+        background: #e53935;
+      }
+      .btn-danger:hover {
+        background: #c62828;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 14px;
+      }
+      .card {
+        background: var(--card);
+        border-radius: 14px;
+        padding: 16px;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--border);
+        transition: all 0.3s;
+        animation: cardIn 0.5s ease;
+        position: relative;
+      }
+      @keyframes cardIn {
+        from {
+          opacity: 0;
+          transform: translateY(15px) scale(0.97);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+      .card:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-hover);
+      }
+      .card.clickable {
+        cursor: pointer;
+      }
+      .card-title {
+        font-size: 14px;
+        color: var(--primary);
+        font-weight: 600;
+        margin-bottom: 6px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .card-body {
+        font-size: 12px;
+        color: var(--text);
+        line-height: 1.7;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .card-date {
+        font-size: 10px;
+        color: var(--text-soft);
+        margin-top: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .card-actions {
+        display: flex;
+        gap: 5px;
+      }
+      .icon-btn {
+        background: transparent;
+        border: none;
+        color: var(--text-soft);
+        cursor: pointer;
+        padding: 4px;
+        font-size: 12px;
+        border-radius: 6px;
+        transition: all 0.2s;
+      }
+      .icon-btn:hover {
+        background: var(--primary-soft);
+        color: var(--primary);
+      }
+      .icon-btn.delete:hover {
+        background: #ffebee;
+        color: #e53935;
+      }
+      .card img {
+        width: 100%;
+        height: 130px;
+        object-fit: cover;
+        border-radius: 10px;
+        margin-bottom: 10px;
+      }
+
+      /* Project Card Animations */
+      .card.project-card {
+        position: relative;
+        overflow: hidden;
+      }
+      .card.project-card::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(
+          45deg,
+          transparent,
+          rgba(255, 255, 255, 0.1),
+          transparent
+        );
+        transform: rotate(45deg);
+        animation: shimmer 3s infinite;
+        pointer-events: none;
+      }
+      @keyframes shimmer {
+        0% {
+          transform: translateX(-100%) translateY(-100%) rotate(45deg);
+        }
+        100% {
+          transform: translateX(100%) translateY(100%) rotate(45deg);
+        }
+      }
+      .card.project-card:hover {
+        transform: translateY(-5px) scale(1.02);
+        box-shadow: 0 12px 40px rgba(196, 30, 58, 0.25);
+      }
+      .card.project-card img {
+        transition: transform 0.5s ease;
+      }
+      .card.project-card:hover img {
+        transform: scale(1.05);
+      }
+      .card.project-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 14px;
+        padding: 2px;
+        background: linear-gradient(
+          45deg,
+          var(--primary),
+          var(--primary-light),
+          var(--primary)
+        );
+        -webkit-mask:
+          linear-gradient(#fff 0 0) content-box,
+          linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        opacity: 0;
+        transition: opacity 0.3s;
+        pointer-events: none;
+      }
+      .card.project-card:hover::after {
+        opacity: 1;
+        animation: borderGlow 2s linear infinite;
+      }
+      @keyframes borderGlow {
+        0%,
+        100% {
+          opacity: 0.5;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+
+      .card-mini {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .card-mini-thumb {
+        width: 50px;
+        height: 50px;
+        border-radius: 10px;
+        background: var(--primary-soft);
+        color: var(--primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        flex-shrink: 0;
+        overflow: hidden;
+      }
+      .card-mini-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        margin: 0;
+        border-radius: 0;
+      }
+      .card-mini-content {
+        flex: 1;
+        min-width: 0;
+      }
+      .card-mini-title {
+        font-size: 13px;
+        color: var(--primary);
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .card-mini-sub {
+        font-size: 11px;
+        color: var(--text-soft);
+        margin-top: 2px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .card-mini-arrow {
+        color: var(--text-soft);
+        font-size: 12px;
+      }
+
+      .hero {
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--primary-light) 100%
+        );
+        color: white;
+        padding: 28px 24px;
+        border-radius: 18px;
+        text-align: center;
+        margin-bottom: 20px;
+        box-shadow: var(--shadow);
+        position: relative;
+        overflow: hidden;
+      }
+      .hero::before {
+        content: "♡";
+        position: absolute;
+        font-size: 200px;
+        opacity: 0.08;
+        top: -40px;
+        left: -30px;
+        animation: heartbeat 3s ease-in-out infinite;
+      }
+      .hero h2 {
+        font-size: 22px;
+        margin-bottom: 8px;
+        position: relative;
+      }
+      .hero p {
+        font-size: 13px;
+        opacity: 0.95;
+        font-style: italic;
+        position: relative;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+      .stat-card {
+        background: var(--card);
+        padding: 16px;
+        border-radius: 14px;
+        text-align: center;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--border);
+        transition: all 0.3s;
+      }
+      .stat-card:hover {
+        transform: translateY(-3px);
+      }
+      .stat-card i {
+        font-size: 22px;
+        color: var(--primary);
+        margin-bottom: 6px;
+      }
+      .stat-card .num {
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--text);
+      }
+      .stat-card .label {
+        font-size: 11px;
+        color: var(--text-soft);
+        margin-top: 2px;
+      }
+
+      .love-quote {
+        background: var(--card);
+        padding: 18px;
+        border-radius: 14px;
+        border-right: 4px solid var(--primary);
+        font-style: italic;
+        color: var(--text);
+        font-size: 13px;
+        line-height: 1.8;
+        box-shadow: var(--shadow);
+        position: relative;
+      }
+      .love-quote::before {
+        content: '"';
+        position: absolute;
+        top: -10px;
+        right: 15px;
+        font-size: 50px;
+        color: var(--primary);
+        opacity: 0.2;
+        font-family: serif;
+      }
+      .love-quote .author {
+        display: block;
+        margin-top: 8px;
+        font-size: 11px;
+        color: var(--primary);
+        font-style: normal;
+        font-weight: 600;
+      }
+
+      .settings-section {
+        background: var(--card);
+        padding: 18px;
+        border-radius: 14px;
+        margin-bottom: 14px;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--border);
+      }
+      .settings-section h3 {
+        font-size: 14px;
+        color: var(--primary);
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .themes-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+        gap: 10px;
+      }
+      .theme-card {
+        padding: 12px 8px;
+        border-radius: 12px;
+        cursor: pointer;
+        text-align: center;
+        border: 2px solid var(--border);
+        transition: all 0.3s;
+        font-size: 11px;
+      }
+      .theme-card:hover {
+        transform: translateY(-2px);
+      }
+      .theme-card.active {
+        border-color: var(--primary);
+        box-shadow: var(--shadow-hover);
+      }
+      .theme-preview {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        margin: 0 auto 6px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      }
+      .setting-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 12px;
+        gap: 10px;
+      }
+      .setting-row:last-child {
+        border-bottom: none;
+      }
+      .setting-row input {
+        padding: 8px 10px;
+        border: 1.5px solid var(--border);
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 13px;
+        outline: none;
+        background: var(--bg);
+        color: var(--text);
+        flex: 1;
+        max-width: 200px;
+      }
+      .setting-row input:focus {
+        border-color: var(--primary);
+      }
+
+      .profile-section {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 10px 0;
+      }
+      .profile-avatar {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        background: var(--primary-soft);
+        color: var(--primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        overflow: hidden;
+        border: 3px solid var(--primary);
+        flex-shrink: 0;
+      }
+      .profile-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .profile-info {
+        flex: 1;
+        min-width: 0;
+      }
+      .profile-info .name {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 3px;
+      }
+      .profile-info .role {
+        font-size: 11px;
+        color: var(--text-soft);
+        font-style: italic;
+      }
+
+      .role-badge {
+        display: inline-block;
+        padding: 2px 8px;
+        background: var(--primary-soft);
+        color: var(--primary);
+        border-radius: 10px;
+        font-size: 10px;
+        margin-right: 6px;
+      }
+
+      .backup-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px;
+        background: var(--bg);
+        border-radius: 10px;
+        margin-bottom: 8px;
+        font-size: 11px;
+      }
+      .backup-item .info {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .backup-item .actions {
+        display: flex;
+        gap: 5px;
+      }
+
+      /* File Input Styling */
+      .file-input-wrapper {
+        position: relative;
+        margin-top: 8px;
+      }
+      .file-input-wrapper input[type="file"] {
+        position: absolute;
+        left: 0;
+        top: 0;
+        opacity: 0;
+        width: 100%;
+        height: 100%;
+        cursor: pointer;
+        z-index: 2;
+      }
+      .file-input-label {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 14px;
+        border: 2px dashed var(--border);
+        border-radius: 12px;
+        background: var(--bg);
+        color: var(--text-soft);
+        font-size: 12px;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-align: center;
+      }
+      .file-input-label:hover {
+        border-color: var(--primary);
+        color: var(--primary);
+        background: var(--primary-soft);
+      }
+      .file-input-label i {
+        font-size: 18px;
+      }
+      .file-input-wrapper input[type="file"]:focus + .file-input-label {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px var(--primary-soft);
+      }
+
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 60;
+        padding: 20px;
+        backdrop-filter: blur(4px);
+      }
+      .modal-overlay.show {
+        display: flex;
+        animation: fadeIn 0.3s;
+      }
+      .modal {
+        background: var(--card);
+        border-radius: 16px;
+        padding: 22px;
+        width: 100%;
+        max-width: 420px;
+        max-height: 90vh;
+        overflow-y: auto;
+        animation: slideUp 0.4s ease;
+      }
+      .modal h3 {
+        color: var(--primary);
+        margin-bottom: 14px;
+        font-size: 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .modal-close {
+        background: transparent;
+        border: none;
+        color: var(--text-soft);
+        cursor: pointer;
+        font-size: 16px;
+        padding: 4px;
+      }
+      .modal-close:hover {
+        color: var(--primary);
+      }
+      .modal label {
+        display: block;
+        font-size: 12px;
+        color: var(--text-soft);
+        margin-bottom: 5px;
+        margin-top: 10px;
+      }
+      .modal input,
+      .modal textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1.5px solid var(--border);
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 13px;
+        outline: none;
+        background: var(--bg);
+        color: var(--text);
+        resize: vertical;
+      }
+      .modal input:focus,
+      .modal textarea:focus {
+        border-color: var(--primary);
+      }
+      .modal textarea {
+        min-height: 80px;
+      }
+      .modal-actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 16px;
+        justify-content: flex-end;
+      }
+
+      .detail-modal .detail-image {
+        width: 100%;
+        max-height: 250px;
+        object-fit: cover;
+        border-radius: 10px;
+        margin-bottom: 12px;
+      }
+      .detail-modal .detail-title {
+        font-size: 18px;
+        color: var(--primary);
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .detail-modal .detail-date {
+        font-size: 11px;
+        color: var(--text-soft);
+        margin-bottom: 12px;
+      }
+      .detail-modal .detail-content {
+        font-size: 13px;
+        line-height: 1.8;
+        color: var(--text);
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+
+      .empty {
+        text-align: center;
+        padding: 40px 20px;
+        color: var(--text-soft);
+        grid-column: 1 / -1;
+      }
+      .empty i {
+        font-size: 40px;
+        color: var(--primary);
+        opacity: 0.3;
+        margin-bottom: 10px;
+        animation: heartbeat 2s ease-in-out infinite;
+      }
+      .empty p {
+        font-size: 12px;
+        font-style: italic;
+        line-height: 1.8;
+      }
+
+      .offline-banner {
+        position: fixed;
+        top: var(--topbar-height);
+        left: 0;
+        right: 0;
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-light)
+        );
+        color: white;
+        padding: 10px;
+        text-align: center;
+        z-index: 45;
+        font-size: 12px;
+        transform: translateY(-300%);
+        transition: transform 0.4s ease;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      }
+      .offline-banner.show {
+        transform: translateY(0);
+      }
+      .offline-banner i {
+        margin-left: 6px;
+        animation: heartbeat 1.5s ease-in-out infinite;
+      }
+
+      .toast {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%) translateY(100px);
+        background: var(--card);
+        color: var(--text);
+        padding: 12px 20px;
+        border-radius: 12px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        border-right: 4px solid var(--primary);
+        z-index: 300;
+        font-size: 12px;
+        transition: transform 0.4s ease;
+        max-width: 90%;
+      }
+      .toast.show {
+        transform: translateX(-50%) translateY(0);
+      }
+      .toast.error {
+        border-right-color: #e53935;
+      }
+
+      @media (max-width: 768px) {
+        :root {
+          --topbar-height: 52px;
+        }
+        .topbar {
+          padding: 0 12px;
+        }
+        .topbar-brand {
+          font-size: 14px;
+          gap: 6px;
+        }
+        .topbar-brand .brand-text {
+          display: none;
+        }
+        .topbar-avatar {
+          width: 32px;
+          height: 32px;
+        }
+        .topbar-name {
+          font-size: 12px;
+        }
+        .topbar-role {
+          font-size: 9px;
+        }
+        .logout-btn {
+          padding: 5px 10px;
+          font-size: 11px;
+        }
+        .logout-btn span {
+          display: none;
+        }
+        .app-content {
+          flex-direction: column-reverse;
+        }
+        .sidebar {
+          width: 100%;
+          height: auto;
+          position: fixed;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          top: auto;
+          flex-direction: row;
+          padding: 8px;
+          gap: 4px;
+          border-left: none;
+          border-top: 1px solid var(--border);
+          overflow-x: auto;
+          overflow-y: hidden;
+          z-index: 40;
+          -webkit-overflow-scrolling: touch;
+        }
+        .nav-item {
+          flex-direction: column;
+          padding: 8px 6px;
+          font-size: 10px;
+          gap: 3px;
+          min-width: 56px;
+          justify-content: center;
+        }
+        .nav-item i {
+          font-size: 16px;
+        }
+        .nav-item span {
+          font-size: 9px;
+        }
+        .main {
+          padding: 16px 12px 80px;
+        }
+        .page-title {
+          font-size: 18px;
+        }
+        .page-subtitle {
+          font-size: 11px;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+        .card {
+          padding: 0;
+        }
+        .card.clickable:hover {
+          transform: none;
+        }
+        .card.project-card:hover {
+          transform: none;
+        }
+        .card-mini {
+          padding: 14px;
+        }
+        .card-mini-thumb {
+          width: 48px;
+          height: 48px;
+          font-size: 18px;
+        }
+        .card-mini-title {
+          font-size: 14px;
+        }
+        .card-mini-sub {
+          font-size: 11px;
+        }
+        .hero {
+          padding: 22px 16px;
+        }
+        .hero h2 {
+          font-size: 19px;
+        }
+        .hero p {
+          font-size: 12px;
+        }
+        .stats {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 10px;
+        }
+        .stat-card {
+          padding: 12px;
+        }
+        .stat-card i {
+          font-size: 20px;
+        }
+        .stat-card .num {
+          font-size: 20px;
+        }
+        .stat-card .label {
+          font-size: 10px;
+        }
+        .themes-grid {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 8px;
+        }
+        .theme-card {
+          padding: 10px 6px;
+          font-size: 10px;
+        }
+        .theme-preview {
+          width: 36px;
+          height: 36px;
+        }
+        .btn {
+          padding: 8px 14px;
+          font-size: 12px;
+        }
+        .btn-sm {
+          padding: 6px 10px;
+          font-size: 11px;
+        }
+        .login-box {
+          padding: 28px 20px;
+        }
+        .login-box h1 {
+          font-size: 20px;
+        }
+        .login-box input {
+          font-size: 14px;
+          padding: 11px 12px;
+        }
+        .setting-row {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 8px;
+        }
+        .setting-row input {
+          width: 100%;
+          max-width: 100%;
+        }
+        .modal {
+          padding: 18px;
+          max-width: 100%;
+        }
+        .profile-section {
+          flex-direction: column;
+          text-align: center;
+        }
+        .backup-item {
+          flex-direction: column;
+          gap: 8px;
+          align-items: flex-start;
+        }
+        .backup-item .actions {
+          width: 100%;
+          justify-content: flex-end;
+        }
+        .offline-banner {
+          font-size: 11px;
+          padding: 8px;
+        }
+      }
+
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--primary-soft);
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--primary);
+      }
+
+      .page {
+        display: none;
+      }
+      .page.active {
+        display: block;
+        animation: fadeIn 0.4s ease;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="floating-hearts" id="floatingHearts"></div>
+    <div class="petals" id="petals"></div>
+
+    <div class="offline-banner" id="offlineBanner">
+      <i class="fas fa-heart-broken"></i>
+      <span>عشق من حتی بدون اینترنت هم زنده است... کمی صبر کن ♡</span>
+    </div>
+
+    <div class="login-screen" id="loginScreen">
+      <div class="login-box">
+        <div class="heart-icon"><i class="fas fa-heart"></i></div>
+        <h1>شکیلا ♡</h1>
+        <p>دنیای من، تنها برای تو...</p>
+        <input type="text" id="loginUser" placeholder="نام کاربری" />
+        <input type="password" id="loginPass" placeholder="رمز ورود" />
+        <button onclick="doLogin()">
+          <i class="fas fa-heart"></i> ورود به قلبم
+        </button>
+        <div class="login-error" id="loginError"></div>
+      </div>
+    </div>
+
+    <div class="app" id="app" style="display: none">
+      <div class="topbar">
+        <div class="topbar-brand">
+          <i class="fas fa-heart"></i>
+          <span class="brand-text">شکیلا ♡</span>
+        </div>
+        <div class="topbar-user">
+          <div class="topbar-info">
+            <div class="topbar-name" id="topName">—</div>
+            <div class="topbar-role" id="topRole">—</div>
+          </div>
+          <div class="topbar-avatar" id="topAvatar">
+            <i class="fas fa-user"></i>
+          </div>
+          <button class="logout-btn" onclick="doLogout()">
+            <i class="fas fa-sign-out-alt"></i><span>خروج</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="app-content">
+        <aside class="sidebar">
+          <button class="nav-item active" data-page="home">
+            <i class="fas fa-home"></i><span>خانه</span>
+          </button>
+          <button class="nav-item" data-page="memories">
+            <i class="fas fa-heart"></i><span>خاطرات</span>
+          </button>
+          <button class="nav-item" data-page="projects">
+            <i class="fas fa-palette"></i><span>پروژه‌ها</span>
+          </button>
+          <button class="nav-item" data-page="writings">
+            <i class="fas fa-feather-alt"></i><span>نوشته‌ها</span>
+          </button>
+          <button class="nav-item" data-page="photos">
+            <i class="fas fa-camera-retro"></i><span>عکس‌ها</span>
+          </button>
+          <button class="nav-item" data-page="settings">
+            <i class="fas fa-cog"></i><span>تنظیمات</span>
+          </button>
+        </aside>
+
+        <main class="main">
+          <div class="page active" id="page-home">
+            <div class="hero">
+              <h2>
+                <i class="fas fa-heart"></i>
+                <span id="heroGreeting">شکیلای عزیزم</span>
+              </h2>
+              <p>
+                تو نویسنده‌ی قلب منی، عزیز دلمی... هر لحظه با تو، یک
+                شاهکار است.
+              </p>
+            </div>
+            <div class="stats">
+              <div class="stat-card">
+                <i class="fas fa-heart"></i>
+                <div class="num" id="stat-mem">0</div>
+                <div class="label">خاطره‌های ما</div>
+              </div>
+              <div class="stat-card">
+                <i class="fas fa-palette"></i>
+                <div class="num" id="stat-proj">0</div>
+                <div class="label">پروژه‌های تو</div>
+              </div>
+              <div class="stat-card">
+                <i class="fas fa-feather-alt"></i>
+                <div class="num" id="stat-write">0</div>
+                <div class="label">نوشته‌های تو</div>
+              </div>
+              <div class="stat-card">
+                <i class="fas fa-camera"></i>
+                <div class="num" id="stat-photo">0</div>
+                <div class="label">عکس‌های تو</div>
+              </div>
+            </div>
+            <div class="love-quote" id="loveQuote">
+              شکیلا، تو آن لحظه‌ای هستی که زمان در آن متوقف می‌شود...
+              <span class="author">— از قلب من برای تو</span>
+            </div>
+          </div>
+
+          <div class="page" id="page-memories">
+            <div class="page-header">
+              <div>
+                <div class="page-title">
+                  <i class="fas fa-heart"></i> خاطرات ما
+                </div>
+                <div class="page-subtitle">
+                  هر لحظه با تو، گنجینه‌ی قلبم است...
+                </div>
+              </div>
+              <button class="btn add-btn" data-type="memories">
+                <i class="fas fa-plus"></i> خاطره‌ی تازه
+              </button>
+            </div>
+            <div class="grid" id="list-memories"></div>
+          </div>
+
+          <div class="page" id="page-projects">
+            <div class="page-header">
+              <div>
+                <div class="page-title">
+                  <i class="fas fa-palette"></i> پروژه‌های شکیلا
+                </div>
+                <div class="page-subtitle">هنر تو، نور چشمان من است...</div>
+              </div>
+              <button class="btn add-btn" data-type="projects">
+                <i class="fas fa-plus"></i> پروژه‌ی تازه
+              </button>
+            </div>
+            <div class="grid" id="list-projects"></div>
+          </div>
+
+          <div class="page" id="page-writings">
+            <div class="page-header">
+              <div>
+                <div class="page-title">
+                  <i class="fas fa-feather-alt"></i> نوشته‌های شکیلا
+                </div>
+                <div class="page-subtitle">قلم تو، نفسِ کاغذ است...</div>
+              </div>
+              <button class="btn add-btn" data-type="writings">
+                <i class="fas fa-plus"></i> نوشته‌ی تازه
+              </button>
+            </div>
+            <div class="grid" id="list-writings"></div>
+          </div>
+
+          <div class="page" id="page-photos">
+            <div class="page-header">
+              <div>
+                <div class="page-title">
+                  <i class="fas fa-camera-retro"></i> عکس‌های شکیلا
+                </div>
+                <div class="page-subtitle">هر عکس تو، تپشِ قلب من است...</div>
+              </div>
+              <button class="btn add-btn" data-type="photos">
+                <i class="fas fa-plus"></i> عکس تازه
+              </button>
+            </div>
+            <div class="grid" id="list-photos"></div>
+          </div>
+
+          <div class="page" id="page-settings">
+            <div class="page-header">
+              <div>
+                <div class="page-title"><i class="fas fa-cog"></i> تنظیمات</div>
+                <div class="page-subtitle">همه‌چیز برای راحتی تو...</div>
+              </div>
+            </div>
+
+            <div class="settings-section">
+              <h3><i class="fas fa-user-circle"></i> حساب کاربری من</h3>
+              <div class="profile-section">
+                <div class="profile-avatar" id="profileAvatar">
+                  <i class="fas fa-user"></i>
+                </div>
+                <div class="profile-info">
+                  <div class="name" id="profileName">—</div>
+                  <div class="role" id="profileRole">—</div>
+                </div>
+              </div>
+              <div class="setting-row">
+                <span>نام کاربری:</span>
+                <input type="text" id="setUsername" />
+              </div>
+              <div class="setting-row">
+                <span>رمز عبور تازه:</span>
+                <input
+                  type="password"
+                  id="setPassword"
+                  placeholder="خالی بگذار اگر نمی‌خواهی تغییر کنی"
+                />
+              </div>
+              <div class="setting-row">
+                <span>عکس پروفایل:</span>
+                <input
+                  type="file"
+                  id="setAvatar"
+                  accept="image/*"
+                  style="padding: 5px"
+                />
+              </div>
+              <div style="margin-top: 12px">
+                <button class="btn btn-sm" onclick="saveProfile()">
+                  <i class="fas fa-save"></i> ذخیره
+                </button>
+                <button
+                  class="btn btn-sm btn-ghost"
+                  onclick="removeAvatar()"
+                  style="margin-right: 6px"
+                >
+                  <i class="fas fa-trash"></i> حذف عکس
+                </button>
+              </div>
+            </div>
+
+            <div class="settings-section">
+              <h3><i class="fas fa-palette"></i> رنگ و تم</h3>
+              <div class="themes-grid" id="themesGrid"></div>
+            </div>
+
+            <div class="settings-section admin-only">
+              <h3><i class="fas fa-heart"></i> پیام عاشقانه</h3>
+              <textarea
+                id="customQuote"
+                style="
+                  width: 100%;
+                  padding: 10px;
+                  border: 1.5px solid var(--border);
+                  border-radius: 10px;
+                  font-family: inherit;
+                  font-size: 12px;
+                  background: var(--bg);
+                  color: var(--text);
+                  min-height: 70px;
+                  outline: none;
+                "
+                placeholder="یک جمله‌ی عاشقانه بنویس..."
+              ></textarea>
+              <div style="margin-top: 10px">
+                <button class="btn btn-sm" onclick="saveQuote()">
+                  <i class="fas fa-save"></i> ذخیره پیام
+                </button>
+              </div>
+            </div>
+
+            <div class="settings-section admin-only">
+              <h3><i class="fas fa-database"></i> بک‌آپ و بازیابی</h3>
+              <p
+                style="
+                  font-size: 11px;
+                  color: var(--text-soft);
+                  margin-bottom: 10px;
+                "
+              >
+                یک نسخه‌ی پشتیبان از همه‌ی خاطرات، پروژه‌ها و نوشته‌ها بساز.
+              </p>
+              <button class="btn btn-sm" onclick="createBackup()">
+                <i class="fas fa-download"></i> ساخت بک‌آپ جدید
+              </button>
+              <div id="backupsList" style="margin-top: 14px"></div>
+            </div>
+
+            <div class="settings-section admin-only">
+              <h3><i class="fas fa-users"></i> حساب‌های کاربری</h3>
+              <div id="accountsList"></div>
+            </div>
+
+            <div class="settings-section">
+              <h3><i class="fas fa-info-circle"></i> درباره</h3>
+              <p
+                style="
+                  font-size: 12px;
+                  color: var(--text-soft);
+                  line-height: 1.8;
+                "
+              >
+                این داشبورد با عشق برای
+                <b style="color: var(--primary)">شکیلا</b> ساخته شده است.<br />
+                نویسنده‌ی زیبای من، کره ای گکم عزیز دلم خانمی جونم من...<br />
+                تمام خاطرات، پروژه‌ها، نوشته‌ها و عکس‌های تو، در قلب من و اینجا
+                محفوظ است. ♡
+              </p>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="modal">
+      <div class="modal">
+        <h3>
+          <span id="modalTitle">افزودن</span>
+          <button class="modal-close" onclick="closeModal()">
+            <i class="fas fa-times"></i>
+          </button>
+        </h3>
+        <div id="modalBody"></div>
+        <div class="modal-actions">
+          <button class="btn btn-ghost btn-sm" onclick="closeModal()">
+            لغو
+          </button>
+          <button class="btn btn-sm" onclick="saveItem()">
+            <i class="fas fa-save"></i> ذخیره
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="detailModal">
+      <div class="modal detail-modal">
+        <h3>
+          <span>جزئیات</span>
+          <button class="modal-close" onclick="closeDetail()">
+            <i class="fas fa-times"></i>
+          </button>
+        </h3>
+        <div id="detailBody"></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+      const THEMES = [
+        { id: "default", name: "عشق سرخ", color: "#c41e3a" },
+        { id: "pink", name: "رؤیای صورتی", color: "#e91e63" },
+        { id: "purple", name: "شب بنفش", color: "#6a1b9a" },
+        { id: "gold", name: "غروب طلایی", color: "#b8860b" },
+        { id: "night", name: "شب عاشقانه", color: "#ff4d6d" },
+      ];
+
+      const LOVE_QUOTES = [
+        "شکیلا، تو آن لحظه‌ای هستی که زمان در آن متوقف می‌شود...",
+        "هر خط که می‌نویسی، نفسِ تازه‌ای است در ریه‌های من.",
+        "رنگ‌هایی که تو می‌سازی، رنگ‌هایی است که قلبم با آن‌ها می‌تپد.",
+        "تو نه فقط نویسنده، بلکه خودِ داستانِ زندگیِ منی.",
+        "در هر طرح تو، من عشق را می‌بینم که به رقص درآمده است.",
+        "شکیلا جان، چشمانت زیباترین گرافیکِ خداست.",
+        "با تو، هر روز یک صفحه‌ی تازه از بهشت است.",
+        "قلم تو می‌نویسد، قلب من می‌خواند، و دنیا زیباتر می‌شود.",
+        "تو ترجمه‌ی تمام شعرهای عاشقانه‌ی جهانی.",
+        "هر لبخند تو، یک دنیا نور به زندگی من می‌بخشد.",
+      ];
+
+      const EMPTY_MESSAGES = {
+        memories: [
+          "هنوز خاطره‌ای ثبت نشده... بیا اولین خاطره‌ی عاشقانه‌مان را بنویسیم ♡",
+          "دفتر خاطرات ما خالی است... اما قلبمان پر از لحظه‌های ناب است.",
+          "اولین خاطره را ثبت کن تا قصه‌ی ما آغاز شود...",
+        ],
+        projects: [
+          "هنوز پروژه‌ای از شکیلا نیست... اولین شاهکار هنری‌ات را ثبت کن ♡",
+          "بوم سفید منتظر قلم توست... اولین اثرت را اینجا بگذار.",
+          "هنر تو، نور چشمان من است. اولین پروژه‌ات را ثبت کن.",
+        ],
+        writings: [
+          "هنوز نوشته‌ای نیست... قلم شکیلا منتظر است ♡",
+          "کاغذ سپید، تشنه‌ی کلمات زیبای توست...",
+          "اولین نوشته‌ات را اینجا بگذار تا دنیا آن را ببیند.",
+        ],
+        photos: [
+          "هنوز عکسی نیست... اولین لبخندت را ذخیره کن ♡",
+          "هر عکس تو، یک تپشِ تازه در قلب من است...",
+          "زیباترین لحظه‌ها را اینجا ثبت کن.",
+        ],
+      };
+
+      let state = {
+        token: localStorage.getItem("shakila_token") || "",
+        user: null,
+        data: { memories: [], projects: [], writings: [], photos: [] },
+        theme: "default",
+        quote: "",
+        currentPage: "home",
+        editingId: null,
+        editingType: null,
+      };
+
+      async function api(method, path, body = null) {
+        const opts = {
+          method,
+          headers: { "Content-Type": "application/json" },
+        };
+        if (state.token)
+          opts.headers["Authorization"] = "Bearer " + state.token;
+        if (body) opts.body = JSON.stringify(body);
+        const res = await fetch("/api" + path, opts);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "خطا");
+        return data;
+      }
+
+      function toast(msg, isError = false) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.className = "toast show" + (isError ? " error" : "");
+        setTimeout(() => t.classList.remove("show"), 3000);
+      }
+
+      function createPetals() {
+        const c = document.getElementById("petals");
+        c.innerHTML = "";
+        const symbols = ["❀", "♡", "✿", "❁"];
+        for (let i = 0; i < 15; i++) {
+          const p = document.createElement("div");
+          p.className = "petal";
+          p.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+          p.style.left = Math.random() * 100 + "%";
+          p.style.animationDuration = 8 + Math.random() * 10 + "s";
+          p.style.animationDelay = Math.random() * 10 + "s";
+          p.style.fontSize = 10 + Math.random() * 10 + "px";
+          c.appendChild(p);
+        }
+      }
+
+      function createFloatingHearts() {
+        const c = document.getElementById("floatingHearts");
+        c.innerHTML = "";
+        for (let i = 0; i < 8; i++) {
+          const h = document.createElement("div");
+          h.className = "float-heart";
+          h.innerHTML = '<i class="fas fa-heart"></i>';
+          h.style.left = Math.random() * 100 + "%";
+          h.style.animationDuration = 12 + Math.random() * 15 + "s";
+          h.style.animationDelay = Math.random() * 15 + "s";
+          h.style.fontSize = 12 + Math.random() * 18 + "px";
+          c.appendChild(h);
+        }
+      }
+
+      async function doLogin() {
+        const u = document.getElementById("loginUser").value.trim();
+        const p = document.getElementById("loginPass").value;
+        try {
+          const res = await api("POST", "/login", { username: u, password: p });
+          state.token = res.token;
+          state.user = res.user;
+          localStorage.setItem("shakila_token", res.token);
+          document.getElementById("loginScreen").classList.add("hidden");
+          setTimeout(() => {
+            document.getElementById("loginScreen").style.display = "none";
+            document.getElementById("app").style.display = "flex";
+          }, 600);
+          await loadAllData();
+          applyUI();
+        } catch (e) {
+          document.getElementById("loginError").textContent = e.message;
+        }
+      }
+      document.getElementById("loginPass").addEventListener("keypress", (e) => {
+        if (e.key === "Enter") doLogin();
+      });
+      document.getElementById("loginUser").addEventListener("keypress", (e) => {
+        if (e.key === "Enter") document.getElementById("loginPass").focus();
+      });
+
+      async function doLogout() {
+        try {
+          await api("POST", "/logout");
+        } catch {}
+        localStorage.removeItem("shakila_token");
+        location.reload();
+      }
+
+      async function loadAllData() {
+        try {
+          const res = await api("GET", "/data");
+          state.data = res.data;
+          state.theme = res.theme || "default";
+          state.quote = res.quote || "";
+          applyTheme(state.theme);
+          ["memories", "projects", "writings", "photos"].forEach(renderList);
+          updateHome();
+        } catch (e) {
+          toast("خطا در بارگذاری: " + e.message, true);
+        }
+      }
+
+      function applyUI() {
+        const isAdmin = state.user.role === "admin";
+
+        const topAvatar = document.getElementById("topAvatar");
+        if (state.user.avatar) {
+          topAvatar.innerHTML = `<img src="/uploads/${state.user.avatar}">`;
+        } else {
+          topAvatar.innerHTML = '<i class="fas fa-user"></i>';
+        }
+        document.getElementById("topName").textContent = state.user.username;
+        document.getElementById("topRole").textContent = isAdmin
+          ? "صاحب این دنیا"
+          : "ملکه‌ی قلب من ♡";
+
+        const profileAvatar = document.getElementById("profileAvatar");
+        if (state.user.avatar) {
+          profileAvatar.innerHTML = `<img src="/uploads/${state.user.avatar}">`;
+        } else {
+          profileAvatar.innerHTML = '<i class="fas fa-user"></i>';
+        }
+        document.getElementById("profileName").textContent =
+          state.user.username;
+        document.getElementById("profileRole").innerHTML = isAdmin
+          ? '<span class="role-badge">ادمین</span> صاحب این دنیای عاشقانه'
+          : '<span class="role-badge">شکیلا</span> ملکه‌ی قلب من ♡';
+
+        document.getElementById("heroGreeting").textContent = isAdmin
+          ? "شکیلای عزیزم"
+          : `شکیلای عزیزم`;
+
+        document.getElementById("setUsername").value = state.user.username;
+        document.getElementById("setPassword").value = "";
+        document.getElementById("customQuote").value = state.quote;
+
+        document.querySelectorAll(".admin-only").forEach((el) => {
+          el.style.display = isAdmin ? "" : "none";
+        });
+
+        document.querySelectorAll(".add-btn").forEach((btn) => {
+          const type = btn.dataset.type;
+          if (isAdmin) {
+            btn.style.display = "";
+          } else if (type === "memories") {
+            btn.style.display = "";
+          } else {
+            btn.style.display = "none";
+          }
+        });
+
+        renderThemes();
+        if (isAdmin) {
+          loadAccounts();
+          loadBackups();
+        }
+      }
+
+      document.querySelectorAll(".nav-item").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document
+            .querySelectorAll(".nav-item")
+            .forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const page = btn.dataset.page;
+          document
+            .querySelectorAll(".page")
+            .forEach((p) => p.classList.remove("active"));
+          document.getElementById("page-" + page).classList.add("active");
+          state.currentPage = page;
+          if (page === "home") updateHome();
+          if (page === "settings") applyUI();
+          window.scrollTo(0, 0);
+        });
+      });
+
+      document.querySelectorAll(".add-btn").forEach((btn) => {
+        btn.addEventListener("click", () => openModal(btn.dataset.type));
+      });
+
+      function applyTheme(id) {
+        if (id === "default")
+          document.documentElement.removeAttribute("data-theme");
+        else document.documentElement.setAttribute("data-theme", id);
+        state.theme = id;
+      }
+
+      async function changeTheme(id) {
+        try {
+          await api("PUT", "/theme", { theme: id });
+          applyTheme(id);
+          renderThemes();
+          toast("رنگ عشق تغییر کرد ♡");
+        } catch (e) {
+          toast(e.message, true);
+        }
+      }
+
+      function renderThemes() {
+        const g = document.getElementById("themesGrid");
+        g.innerHTML = THEMES.map(
+          (t) => `
+      <div class="theme-card ${state.theme === t.id ? "active" : ""}" onclick="changeTheme('${t.id}')">
+        <div class="theme-preview" style="background:${t.color};"></div>
+        <div>${t.name}</div>
+      </div>
+    `,
+        ).join("");
+      }
+
+      function isMobile() {
+        return window.innerWidth <= 768;
+      }
+
+      function renderList(type) {
+        const list = state.data[type] || [];
+        const container = document.getElementById("list-" + type);
+        const isAdmin = state.user && state.user.role === "admin";
+        const mobile = isMobile();
+
+        if (!list.length) {
+          const msgs = EMPTY_MESSAGES[type];
+          const msg = msgs[Math.floor(Math.random() * msgs.length)];
+          container.innerHTML = `<div class="empty"><i class="fas fa-heart"></i><p>${msg}</p></div>`;
+          return;
+        }
+
+        const icons = {
+          memories: "fa-heart",
+          projects: "fa-palette",
+          writings: "fa-feather-alt",
+          photos: "fa-camera",
+        };
+
+        container.innerHTML = list
+          .slice()
+          .reverse()
+          .map((item) => {
+            if (mobile) {
+              const thumb =
+                (type === "photos" || type === "projects") && item.image
+                  ? `<img src="/uploads/${item.image}">`
+                  : `<i class="fas ${icons[type]}"></i>`;
+              const sub =
+                type === "photos" || type === "projects"
+                  ? item.desc ||
+                    (type === "projects" ? "پروژه‌ی شکیلا" : "عکسی از شکیلا")
+                  : (item.content || "").substring(0, 50) +
+                    ((item.content || "").length > 50 ? "..." : "");
+              return `
+          <div class="card clickable ${type === "projects" ? "project-card" : ""}" onclick="openDetail('${type}','${item.id}')">
+            <div class="card-mini">
+              <div class="card-mini-thumb">${thumb}</div>
+              <div class="card-mini-content">
+                <div class="card-mini-title">${escapeHtml(item.title || "بدون عنوان")}</div>
+                <div class="card-mini-sub">${escapeHtml(sub)}</div>
+              </div>
+              <div class="card-mini-arrow"><i class="fas fa-chevron-left"></i></div>
+            </div>
+          </div>
+        `;
+            } else {
+              if (type === "photos" || type === "projects") {
+                return `
+            <div class="card ${type === "projects" ? "project-card" : ""}" onclick="openDetail('${type}','${item.id}')">
+              ${item.image ? `<img src="/uploads/${item.image}" alt="">` : ""}
+              <div class="card-title">${escapeHtml(item.title || "بدون عنوان")}</div>
+              ${item.desc ? `<div class="card-body">${escapeHtml(item.desc)}</div>` : ""}
+              <div class="card-date">
+                <span><i class="far fa-clock"></i> ${item.date}</span>
+                <div class="card-actions">
+                  ${isAdmin ? `<button class="icon-btn delete" onclick="event.stopPropagation();deleteItem('${type}','${item.id}')"><i class="fas fa-trash"></i></button>` : ""}
+                </div>
+              </div>
+            </div>
+          `;
+              }
+              return `
+          <div class="card" onclick="openDetail('${type}','${item.id}')">
+            <div class="card-title">
+              <span>${escapeHtml(item.title || "بدون عنوان")}</span>
+            </div>
+            <div class="card-body">${escapeHtml(item.content || "")}</div>
+            <div class="card-date">
+              <span><i class="far fa-clock"></i> ${item.date}</span>
+              <div class="card-actions">
+                ${isAdmin ? `<button class="icon-btn delete" onclick="event.stopPropagation();deleteItem('${type}','${item.id}')"><i class="fas fa-trash"></i></button>` : ""}
+              </div>
+            </div>
+          </div>
+        `;
+            }
+          })
+          .join("");
+      }
+
+      function escapeHtml(s) {
+        if (!s) return "";
+        return s.replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      }
+
+      function openDetail(type, id) {
+        const item = state.data[type].find((x) => x.id === id);
+        if (!item) return;
+        const isAdmin = state.user && state.user.role === "admin";
+
+        let html = "";
+        if (type === "photos" || type === "projects") {
+          html = `
+        ${item.image ? `<img src="/uploads/${item.image}" class="detail-image">` : ""}
+        <div class="detail-title">${escapeHtml(item.title || "بدون عنوان")}</div>
+        <div class="detail-date"><i class="far fa-clock"></i> ${item.date}</div>
+        ${item.desc ? `<div class="detail-content">${escapeHtml(item.desc)}</div>` : ""}
+      `;
+        } else {
+          html = `
+        <div class="detail-title">${escapeHtml(item.title || "بدون عنوان")}</div>
+        <div class="detail-date"><i class="far fa-clock"></i> ${item.date}</div>
+        <div class="detail-content">${escapeHtml(item.content || "")}</div>
+      `;
+        }
+
+        if (isAdmin) {
+          html += `
+        <div style="margin-top:16px;display:flex;gap:8px;">
+          <button class="btn btn-sm btn-ghost" onclick="closeDetail();openModal('${type}','${id}')"><i class="fas fa-edit"></i> ویرایش</button>
+          <button class="btn btn-sm btn-danger" onclick="deleteItem('${type}','${id}');closeDetail()"><i class="fas fa-trash"></i> حذف</button>
+        </div>
+      `;
+        }
+
+        document.getElementById("detailBody").innerHTML = html;
+        document.getElementById("detailModal").classList.add("show");
+      }
+
+      function closeDetail() {
+        document.getElementById("detailModal").classList.remove("show");
+      }
+
+      function openModal(type, id = null) {
+        state.editingType = type;
+        state.editingId = id;
+        const titles = {
+          memories: "خاطره‌ی تازه",
+          projects: "پروژه‌ی تازه",
+          writings: "نوشته‌ی تازه",
+          photos: "عکس تازه",
+        };
+        document.getElementById("modalTitle").textContent = id
+          ? "ویرایش"
+          : titles[type];
+
+        let item = { title: "", content: "", desc: "", image: "" };
+        if (id) item = state.data[type].find((x) => x.id === id) || item;
+
+        let html = "";
+        if (type === "photos" || type === "projects") {
+          html = `
+        <label>عنوان ${type === "projects" ? "پروژه" : "عکس"}</label>
+        <input type="text" id="m-title" value="${escapeHtml(item.title)}" placeholder="${type === "projects" ? "نام پروژه‌ی شکیلا" : "مثلاً: لبخند شکیلا"}">
+        <label>توضیح (اختیاری)</label>
+        <textarea id="m-desc" placeholder="یک جمله‌ی عاشقانه...">${escapeHtml(item.desc || item.content || "")}</textarea>
+        <label>${id ? "تغییر عکس (اختیاری)" : type === "projects" ? "عکس پروژه (اختیاری)" : "انتخاب عکس"}</label>
+        <div class="file-input-wrapper">
+          <input type="file" id="m-file" accept="image/*">
+          <div class="file-input-label">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <span>کلیک کن یا عکس را بکش اینجا</span>
+          </div>
+        </div>
+        ${item.image ? `<img src="/uploads/${item.image}" style="width:100%;max-height:150px;object-fit:cover;border-radius:10px;margin-top:8px;">` : ""}
+      `;
+        } else {
+          const ph = {
+            memories: "خاطره‌ات را بنویس...",
+            writings: "نوشته‌ی شکیلا...",
+          };
+          html = `
+        <label>عنوان</label>
+        <input type="text" id="m-title" value="${escapeHtml(item.title)}" placeholder="عنوان">
+        <label>متن</label>
+        <textarea id="m-content" placeholder="${ph[type]}">${escapeHtml(item.content)}</textarea>
+      `;
+        }
+        document.getElementById("modalBody").innerHTML = html;
+        document.getElementById("modal").classList.add("show");
+      }
+
+      function closeModal() {
+        document.getElementById("modal").classList.remove("show");
+        state.editingId = null;
+        state.editingType = null;
+      }
+
+      function fileToBase64(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = (e) => resolve(e.target.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function saveItem() {
+        const type = state.editingType;
+        const title = document.getElementById("m-title")?.value.trim();
+
+        try {
+          if (type === "photos" || type === "projects") {
+            const desc = document.getElementById("m-desc")?.value.trim() || "";
+            const fileInput = document.getElementById("m-file");
+            const file = fileInput?.files[0];
+
+            if (state.editingId) {
+              const body = { title: title || "بدون عنوان", desc };
+              if (file) body.image = await fileToBase64(file);
+              await api("PUT", `/data/${type}/${state.editingId}`, body);
+            } else {
+              if (type === "photos" && !file) {
+                toast("لطفاً یک عکس انتخاب کن!", true);
+                return;
+              }
+              const body = { title: title || "بدون عنوان", desc };
+              if (file) body.image = await fileToBase64(file);
+              await api("POST", `/data/${type}`, body);
+            }
+          } else {
+            const content = document.getElementById("m-content")?.value.trim();
+            if (!title && !content) {
+              toast("عنوان یا متن را وارد کن!", true);
+              return;
+            }
+
+            if (state.editingId) {
+              await api("PUT", `/data/${type}/${state.editingId}`, {
+                title,
+                content,
+              });
+            } else {
+              await api("POST", `/data/${type}`, {
+                title: title || "بدون عنوان",
+                content,
+              });
+            }
+          }
+
+          toast("با عشق ذخیره شد ♡");
+          await loadAllData();
+          closeModal();
+        } catch (e) {
+          toast(e.message, true);
+        }
+      }
+
+      async function deleteItem(type, id) {
+        if (!confirm("مطمئنی می‌خوای این را حذف کنی؟")) return;
+        try {
+          await api("DELETE", `/data/${type}/${id}`);
+          toast("حذف شد");
+          await loadAllData();
+        } catch (e) {
+          toast(e.message, true);
+        }
+      }
+
+      function updateStats() {
+        document.getElementById("stat-mem").textContent =
+          state.data.memories.length;
+        document.getElementById("stat-proj").textContent =
+          state.data.projects.length;
+        document.getElementById("stat-write").textContent =
+          state.data.writings.length;
+        document.getElementById("stat-photo").textContent =
+          state.data.photos.length;
+      }
+
+      function updateHome() {
+        updateStats();
+        const q =
+          state.quote ||
+          LOVE_QUOTES[Math.floor(Math.random() * LOVE_QUOTES.length)];
+        document.getElementById("loveQuote").innerHTML =
+          `${escapeHtml(q)}<span class="author">— از قلب من برای شکیلا</span>`;
+      }
+
+      async function saveProfile() {
+        const newU = document.getElementById("setUsername").value.trim();
+        const newP = document.getElementById("setPassword").value;
+        const fileInput = document.getElementById("setAvatar");
+        const file = fileInput?.files[0];
+
+        const username = newU || state.user.username;
+
+        try {
+          const body = { username };
+          if (newP) body.password = newP;
+          if (file) body.avatar = await fileToBase64(file);
+
+          const res = await api("PUT", "/profile", body);
+
+          state.user = res;
+
+          applyUI();
+          toast("تغییرات ذخیره شد ♡");
+          document.getElementById("setPassword").value = "";
+          document.getElementById("setAvatar").value = "";
+        } catch (e) {
+          toast(e.message, true);
+        }
+      }
+
+      async function removeAvatar() {
+        if (!confirm("مطمئنی می‌خوای عکس پروفایل را حذف کنی؟")) return;
+        try {
+          const res = await api("PUT", "/profile", { avatar: "" });
+          state.user = res;
+          applyUI();
+          toast("عکس حذف شد");
+        } catch (e) {
+          toast(e.message, true);
+        }
+      }
+
+      async function saveQuote() {
+        const q = document.getElementById("customQuote").value.trim();
+        try {
+          await api("PUT", "/quote", { quote: q });
+          state.quote = q;
+          toast("پیام عاشقانه ذخیره شد ♡");
+        } catch (e) {
+          toast(e.message, true);
+        }
+      }
+
+      async function loadAccounts() {
+        try {
+          const accounts = await api("GET", "/accounts");
+          const list = document.getElementById("accountsList");
+          list.innerHTML = accounts
+            .map(
+              (a) => `
+        <div class="setting-row">
+          <span>
+            <i class="fas fa-user-circle" style="color:var(--primary);margin-left:5px;"></i>
+            <b>${escapeHtml(a.username)}</b>
+            <span class="role-badge">${a.role === "admin" ? "ادمین" : "شکیلا"}</span>
+          </span>
+          ${a.username !== state.user.username ? `<button class="icon-btn delete" onclick="deleteAccount('${a.username}')"><i class="fas fa-trash"></i></button>` : ""}
+        </div>
+      `,
+            )
+            .join("");
+        } catch (e) {
+          console.error(e);
+        }
+      }
+
+      async function deleteAccount(username) {
+        if (!confirm("مطمئنی می‌خوای این حساب را حذف کنی؟")) return;
+        try {
+          await api("DELETE", `/accounts/${username}`);
+          toast("حساب حذف شد");
+          await loadAccounts();
+        } catch (e) {
+          toast(e.message, true);
+        }
+      }
+
+      async function loadBackups() {
+        try {
+          const backups = await api("GET", "/backups");
+          const list = document.getElementById("backupsList");
+          if (!backups.length) {
+            list.innerHTML =
+              '<p style="font-size:11px;color:var(--text-soft);font-style:italic;">هنوز بک‌آپی ساخته نشده...</p>';
+            return;
+          }
+          list.innerHTML = backups
+            .map((b) => {
+              const date = new Date(b.date).toLocaleString("fa-AF");
+              const size = (b.size / 1024).toFixed(1) + " KB";
+              return `
+          <div class="backup-item">
+            <div class="info">
+              <b>${escapeHtml(b.filename)}</b>
+              <span>${date} — ${size}</span>
+            </div>
+            <div class="actions">
+              <a href="/api/backups/${encodeURIComponent(b.filename)}" class="icon-btn" title="دانلود"><i class="fas fa-download"></i></a>
+              <button class="icon-btn" onclick="restoreBackup('${b.filename}')" title="بازیابی"><i class="fas fa-undo"></i></button>
+              <button class="icon-btn delete" onclick="deleteBackup('${b.filename}')" title="حذف"><i class="fas fa-trash"></i></button>
+            </div>
+          </div>
+        `;
+            })
+            .join("");
+        } catch (e) {
+          console.error(e);
+        }
+      }
+
+      async function createBackup() {
+        try {
+          const res = await api("POST", "/backup");
+          toast("بک‌آپ ساخته شد: " + res.filename);
+          await loadBackups();
+        } catch (e) {
+          toast(e.message, true);
+        }
+      }
+
+      async function restoreBackup(filename) {
+        if (!confirm("مطمئنی؟ همه‌ی داده‌های فعلی با بک‌آپ جایگزین می‌شوند!"))
+          return;
+        try {
+          await api("POST", "/restore", { filename });
+          toast("بک‌آپ بازیابی شد ♡");
+          await loadAllData();
+          await loadBackups();
+          await loadAccounts();
+        } catch (e) {
+          toast(e.message, true);
+        }
+      }
+
+      async function deleteBackup(filename) {
+        if (!confirm("مطمئنی می‌خوای این بک‌آپ را حذف کنی؟")) return;
+        try {
+          await api("DELETE", `/backups/${filename}`);
+          toast("بک‌آپ حذف شد");
+          await loadBackups();
+        } catch (e) {
+          toast(e.message, true);
+        }
+      }
+
+      function updateOnlineStatus() {
+        const banner = document.getElementById("offlineBanner");
+        if (!navigator.onLine) {
+          banner.classList.add("show");
+        } else {
+          banner.classList.remove("show");
+        }
+      }
+      window.addEventListener("online", () => {
+        updateOnlineStatus();
+        toast("اینترنت برگشت! عشق ما پایدار است ♡");
+        loadAllData();
+      });
+      window.addEventListener("offline", updateOnlineStatus);
+
+      let resizeTimer;
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          ["memories", "projects", "writings", "photos"].forEach(renderList);
+        }, 200);
+      });
+
+      async function init() {
+        createPetals();
+        createFloatingHearts();
+        updateOnlineStatus();
+
+        if (state.token) {
+          try {
+            const me = await api("GET", "/me");
+            state.user = me;
+            document.getElementById("loginScreen").style.display = "none";
+            document.getElementById("app").style.display = "flex";
+            await loadAllData();
+            applyUI();
+          } catch (e) {
+            localStorage.removeItem("shakila_token");
+            state.token = "";
+          }
+        }
+      }
+
+      init();
+    </script>
+  </body>
+</html>
